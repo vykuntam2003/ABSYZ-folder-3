@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Offers for Selected Property">
+        <div class="slds-p-around_medium">
+            <template if:true={loading}>
+                <div class="slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading offers"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={loading}>
+                <template if:true={offers.length}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={offers}
+                        columns={columns}
+                        onrowselection={handleRowSelection}
+                        max-row-selection="2"
+                        >
+                    </lightning-datatable>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Proceed with Merge"
+                            variant="brand"
+                            onclick={handleProceed}
+                            disabled={proceedDisabled}>
+                        </lightning-button>
+                    </div>
+                    <template if:true={showPrimaryPicker}>
+                    <div >
+                                <header >
+                                    <h2 class="slds-text-heading_medium">Choose Primary Offer</h2>
+                                </header>
+                                <div >
+                                    <lightning-radio-group
+                                        name="primaryPick"
+                                        label="Select the primary offer"
+                                        options={primaryOptions}
+                                        value={primarySelected}
+                                        onchange={handlePrimaryChange}>
+                                    </lightning-radio-group>
+                                </div>
+                                <footer >
+                                    <lightning-button label="Merge" variant="brand" onclick={handleMerge}></lightning-button>
+                                    <lightning-button label="Cancel" variant="neutral" onclick={handleCancelPrimary} class="slds-m-left_small"></lightning-button>
+                                </footer>
+                    </div>
+                    </template>
+
+
+                </template>
+                
+
+                <template if:false={offers.length}>
+                    <div class="slds-text-body_regular slds-p-around_medium">
+                        <strong>No Offers Available for Merge</strong>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
