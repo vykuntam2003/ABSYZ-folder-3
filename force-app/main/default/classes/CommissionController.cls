@@ -43,6 +43,7 @@ public class CommissionController {
     @AuraEnabled
     public static void updateCommissions(List<Commission__c> commissionToUpdate) {
         update commissionToUpdate;
+        //
     }
 
 
